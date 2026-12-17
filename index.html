@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#12021f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Passinho Showdown</title>
+<link rel="preload" as="image" href="assets/bot-dancer.png?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="safe" aria-hidden="true"></div>
+<canvas id="cv"></canvas>
+
+<button id="pauseBtn" class="pause-btn" data-act="pause" aria-label="Pause"><i></i><i></i></button>
+
+<!-- TITLE -->
+<section id="scr-title" class="screen on" data-act="title">
+  <div class="logo"><span class="l1">PASSINHO</span><span class="l2">SHOWDOWN</span></div>
+  <div class="bot-card bounce"><img src="assets/bot-dancer.png?v=1" alt="Bot, the velociraptor passinho dancer"></div>
+  <div class="tap-start">TAP TO START</div>
+  <div class="subtle">Rio baile funk dance battle · sound on</div>
+</section>
+
+<!-- MENU -->
+<section id="scr-menu" class="screen">
+  <div class="logo small"><span class="l1">PASSINHO</span><span class="l2">SHOWDOWN</span></div>
+  <div class="bot-card mini bounce"><img src="assets/bot-dancer.png?v=1" alt=""></div>
+  <div class="btn-col">
+    <button class="btn primary" data-act="tournament">START TOURNAMENT</button>
+    <button class="btn" data-act="how">HOW TO PLAY</button>
+    <button class="btn" data-act="options">OPTIONS</button>
+  </div>
+  <div class="subtle">5 dancers · 5 stages · 1 champion</div>
+</section>
+
+<!-- HOW TO PLAY -->
+<section id="scr-how" class="screen">
+  <h2 class="hdr">HOW TO PLAY</h2>
+  <div class="panel scroll">
+    <div class="how-arrows"><span class="ha l">&#x2B05;</span><span class="ha d">&#x2B07;</span><span class="ha u">&#x2B06;</span><span class="ha r">&#x27A1;</span></div>
+    <p>Arrows rise from the bottom. When an arrow reaches its <b>outline at the top</b>, tap the matching <b>zone at the bottom</b> of the screen.</p>
+    <p class="keys">Keyboard: <kbd>&larr;</kbd> <kbd>&darr;</kbd> <kbd>&uarr;</kbd> <kbd>&rarr;</kbd> (or <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd>) &middot; <kbd>Esc</kbd> pauses</p>
+    <div class="judges"><span class="jp">PERFECT</span><span class="jg">GREAT</span><span class="jo">GOOD</span><span class="jm">MISS</span></div>
+    <p>Chain hits for a <b>combo</b>: every 10 combo adds +10% points (up to x2).</p>
+    <p>Keep the <b>HYPE</b> meter up. Hits fill it, misses drain it. If it empties, the crowd turns on you and you're out.</p>
+    <p><b>The tournament:</b> Stage 1 on the rooftop is a warm-up. After stages 2&ndash;5 the <b>lowest score is eliminated</b>. Don't finish last! The Supremo Final is a 1-vs-1 duel for the crown.</p>
+  </div>
+  <button class="btn" data-act="back">BACK</button>
+</section>
+
+<!-- OPTIONS -->
+<section id="scr-options" class="screen">
+  <h2 class="hdr">OPTIONS</h2>
+  <div class="panel">
+    <div class="opt"><span class="opt-l">Music volume</span><button class="sbtn" data-act="opt" data-k="music" data-d="-1">&minus;</button><span class="opt-v" id="ov-music"></span><button class="sbtn" data-act="opt" data-k="music" data-d="1">+</button></div>
+    <div class="opt"><span class="opt-l">Effects volume</span><button class="sbtn" data-act="opt" data-k="sfx" data-d="-1">&minus;</button><span class="opt-v" id="ov-sfx"></span><button class="sbtn" data-act="opt" data-k="sfx" data-d="1">+</button></div>
+    <div class="opt"><span class="opt-l">Scroll speed</span><button class="sbtn" data-act="opt" data-k="speed" data-d="-1">&minus;</button><span class="opt-v" id="ov-speed"></span><button class="sbtn" data-act="opt" data-k="speed" data-d="1">+</button></div>
+    <div class="opt"><span class="opt-l">Audio offset<small>raise if notes feel early (Bluetooth)</small></span><button class="sbtn" data-act="opt" data-k="offset" data-d="-1">&minus;</button><span class="opt-v" id="ov-offset"></span><button class="sbtn" data-act="opt" data-k="offset" data-d="1">+</button></div>
+  </div>
+  <button class="btn" data-act="back">BACK</button>
+</section>
+
+<!-- LINEUP -->
+<section id="scr-lineup" class="screen">
+  <h2 class="hdr">THE LINEUP</h2>
+  <div class="lineup" id="lineup"></div>
+  <p class="rules">Stage 1 is a warm-up. After every other stage the <b>lowest score goes home</b>. Last two standing meet in the Supremo Final.</p>
+  <button class="btn primary" data-act="lineup-go">LET'S GO</button>
+</section>
+
+<!-- STAGE INTRO -->
+<section id="scr-intro" class="screen intro">
+  <div class="stage-chip" id="in-num">STAGE 1 / 5</div>
+  <h2 class="stage-name" id="in-name">THE ROOFTOP</h2>
+  <p class="blurb" id="in-blurb"></p>
+  <div class="facts" id="in-facts"></div>
+  <div class="intro-mid">
+    <div class="bot-card side bounce"><img src="assets/bot-dancer.png?v=1" alt=""></div>
+    <div class="roster" id="in-roster"></div>
+  </div>
+  <div class="rule-box" id="in-rule"></div>
+  <div class="load" id="in-load">Loading track&hellip;</div>
+  <button class="btn primary disabled" id="in-go" data-act="dance">LET'S DANCE</button>
+</section>
+
+<!-- STANDINGS -->
+<section id="scr-standings" class="screen">
+  <h2 class="hdr" id="st-title">STAGE RESULTS</h2>
+  <div class="standings" id="st-list"></div>
+  <div class="st-msg" id="st-msg"></div>
+  <button class="btn primary" id="st-next" data-act="next">NEXT STAGE</button>
+</section>
+
+<!-- GAME OVER -->
+<section id="scr-over" class="screen">
+  <div class="over-title">ELIMINATED</div>
+  <div class="place" id="ov-place">5th place</div>
+  <div class="reason" id="ov-reason"></div>
+  <div class="bot-card over"><img src="assets/bot-dancer.png?v=1" alt=""></div>
+  <div class="stats" id="ov-stats"></div>
+  <div class="btn-col">
+    <button class="btn primary" data-act="retry">RETRY STAGE</button>
+    <button class="btn" data-act="menu">MAIN MENU</button>
+  </div>
+</section>
+
+<!-- CHAMPION -->
+<section id="scr-champ" class="screen champ">
+  <div class="champ-title">CHAMPION!</div>
+  <div class="champ-sub">SUPREMO ENERGY PASSINHO CHAMPION</div>
+  <div class="bot-card gold bounce"><img src="assets/bot-dancer.png?v=1" alt="Bot, the champion"></div>
+  <div class="stats" id="ch-stats"></div>
+  <div class="btn-col">
+    <button class="btn primary" data-act="tournament">PLAY AGAIN</button>
+    <button class="btn" data-act="menu">MAIN MENU</button>
+  </div>
+</section>
+
+<!-- PAUSE -->
+<section id="scr-pause" class="screen pause">
+  <h2 class="hdr">PAUSED</h2>
+  <div class="btn-col">
+    <button class="btn primary" data-act="resume">RESUME</button>
+    <button class="btn" data-act="restart">RESTART STAGE</button>
+    <button class="btn" data-act="quit">QUIT TO MENU</button>
+  </div>
+</section>
+
+<canvas id="fx"></canvas>
+<script src="app.js?v=1"></script>
+</body>
+</html>
